@@ -16,7 +16,7 @@ Assume you have CSEs with the following Plugins;
 <LI> A,B,C,D,E
 </UL>
 
-Above we have 6 CSEs running, each with some subset of Plugins. The first server is only running Plugin A, the next two are both running the same plugins so they are put into a collection (which will be round-robined). No special actions are required to create a collection they are created automatically if more than one CSE use the same plugin set.
+Above we have 8 CSEs running, each with some subset of Plugins. The first server is only running Plugin A, the next two are both running the same plugins so they are put into a collection (which will be round-robined). No special actions are required to create a collection they are created automatically if more than one CSE use the same plugin set.
 
 If you issue a request with 3 service actions all for plugin A, then the first CSE instance will be invoked and the results returned. 
 
@@ -26,3 +26,70 @@ If you then issued a request with following 3 services call A,A,E the following 
 <LI> Find the first CSE that supports at least A & E.
 <LI> If the qualifying CSE is a collection, select the next round-robin instance and use it. (in this case it is a collection)
 </UL>
+
+### Setting up CSEs in the CruiseRouter
+Below is some sample code of a service that sets up 3 instances all on the same localhost, but with different port numbers. You can assume that each of these CSEs support some group of plugins.
+````
+{
+  "parameters": {
+    "name": "CruiseDirector",
+    "id": "Generated"
+  },
+  "services": [
+    {
+      "parameters": {
+        "pluginName": "CruiseRouter",
+        "action": "addServer",
+        "serverName": "KitchenSink",
+        "serverURL": "http://localhost",
+        "serverPort": "8079",
+        "applicationName": "AllApplications"
+      }
+    },
+    {
+      "parameters": {
+        "pluginName": "CruiseRouter",
+        "action": "addServer",
+        "serverName": "DatabaseJSServer",
+        "serverURL": "http://localhost",
+        "serverPort": "8078",
+        "applicationName": "AllApplications"
+      }
+    },
+    {
+      "parameters": {
+        "pluginName": "CruiseRouter",
+        "action": "addServer",
+        "serverName": "DatabaseServer",
+        "serverURL": "http://localhost",
+        "serverPort": "8077",
+        "applicationName": "AllApplications"
+      }
+    }
+  ],
+  "credentials": {
+    "parameters": {
+      "username": "admin",
+      "password": "admin"
+    }
+  }
+}
+````
+### Using the CruiseRouter
+By default using a traditional request will just execute on the target CSV. To use the routing of the CruiseRouter, you have to add parameter to the Application Section of your request.
+````
+{
+  "parameters": {
+    "name": "CruiseDirector",
+    "id": "Generated",
+    "byPass" : "CruiseRouter"
+  },
+  "services": [
+    {
+      "parameters": {
+        "pluginName": "CruiseS3",
+        "action": "echo",
+        "service": "test"
+      }...
+````
+Notice in the above we have added <b>byPass</b> with a value of the plugin name we want to use. You can use the fully functional CruiseRouter, or you can write your own Registry/Router.
