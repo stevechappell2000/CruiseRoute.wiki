@@ -14,8 +14,7 @@ Assume you have CSEs with the following Plugins;
 <LI> B
 <LI> C
 <LI> A,B,C,D,E
-<UL>
-
+</UL>
 
 Above we have 6 CSEs running, each with some subset of Plugins. The first server is only running Plugin A, the next two are both running the same plugins so they are put into a collection (which will be round-robined). No special actions are required to create a collection they are created automatically if more than one CSE use the same plugin set.
 
