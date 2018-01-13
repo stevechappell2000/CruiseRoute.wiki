@@ -9,9 +9,8 @@ Assume you have CSEs with the following Plugins;
 
 <UL>
 <LI> A
-<LI> <UL>A,B
-<LI> A,B
-<LI> A,C,E </UL>
+<LI> Collection <UL> <li> A,B<LI> A,B</UL>
+<LI> Collection <UL> <LI>A,C,E</UL>
 <LI> A,C,E
 <LI> B
 <LI> C
