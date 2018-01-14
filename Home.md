@@ -93,3 +93,9 @@ By default using a traditional request will just execute on the target CSV. To u
       }...
 ````
 Notice in the above we have added <b>route</b> with a value of the plugin name we want to use. You can use the fully functional CruiseRouter, or you can write your own Registry/Router.
+
+### Failed Service Managment
+The CruiseRoute service will mark services as disable if they stop responding. Requests are then rerouted until they find a functioning CSE. The CruiseRoute service will check dead services every few minutes to determine if they have been recovered. Once a CSE is recovered it will begin receiving traffic again.
+
+### CruiseRouter Groups
+CruiseRoute pools can be organized by "application". A single CruiseRoute instance can handle any number of CruiseRoute pools (with different application names) and each CruiseRout pool can contain any number of CSE instances. 
