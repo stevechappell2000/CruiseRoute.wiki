@@ -82,7 +82,7 @@ By default using a traditional request will just execute on the target CSV. To u
   "parameters": {
     "name": "CruiseDirector",
     "id": "Generated",
-    "byPass" : "CruiseRouter"
+    "route" : "CruiseRouter"
   },
   "services": [
     {
@@ -92,4 +92,4 @@ By default using a traditional request will just execute on the target CSV. To u
         "service": "test"
       }...
 ````
-Notice in the above we have added <b>byPass</b> with a value of the plugin name we want to use. You can use the fully functional CruiseRouter, or you can write your own Registry/Router.
+Notice in the above we have added <b>route</b> with a value of the plugin name we want to use. You can use the fully functional CruiseRouter, or you can write your own Registry/Router.
